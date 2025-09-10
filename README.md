@@ -1,4 +1,4 @@
-# streamlit_DS_demo
+# Streamlit App for Admin Activities
 
 This projects intends to visualize dummy data on a streamlit app.
 
@@ -8,3 +8,13 @@ This projects intends to visualize dummy data on a streamlit app.
 - Dependencies (install via pip):
   ```bash
   pip install -r requirements.txt
+  ```
+  
+  
+  ## Run the Script
+  
+  After installing the required packages (see requirements.txt), open a terminal in the project folder and run
+  
+    ```bash
+  streamlit run streamlit_app.py
+  ```
