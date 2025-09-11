@@ -1,6 +1,6 @@
 # Streamlit App for Admin Activities
 
-This projects intends to visualize dummy data on a streamlit app.
+This projects intends to visualize admin activities from server log files on a streamlit web application.
 
 ## Requirements
 
@@ -11,10 +11,10 @@ This projects intends to visualize dummy data on a streamlit app.
   ```
   
   
-  ## Run the Script
+ ## Run the Script
   
-  After installing the required packages (see requirements.txt), open a terminal in the project folder and run
+After installing the required packages (see requirements.txt), open a terminal in the project folder and run
   
-    ```bash
-  streamlit run streamlit_app.py
-  ```
+```bash
+streamlit run streamlit_app.py
+```
