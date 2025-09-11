@@ -27,14 +27,15 @@ if uploaded_file is not None and st.button("Analyze"):
 
     # Regex patterns for admin actions
     action_patterns = {
-        "kicked": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" kicked',
+        "kicked": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" kick',
         "banned": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" banned',
-        "slapped": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" slapped',
-        "slayed": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" slayed',
+        "slapped": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" slap with',
+        "slayed": r'"([^<]+)<\d+><STEAM_[^>]+><[^>]*>" slay',
     }
 
     # Regex for admin chat
-    admin_chat_pattern = r'\[ADMIN CHAT\]\s*\((.+?)\)\s*:\s*"(.*)"'
+    # admin_chat_pattern = r'\[adminchat.amxx\]\s*\((.+?)\)\s*:\s*"(.*)"'
+    admin_chat_pattern = r'\[adminchat\.amxx\] Chat: "([^"]+)<\d+><[^>]+><>" tsay "(.*)"'
 
     # Parse log lines
     for line in log_lines:
@@ -68,15 +69,19 @@ if uploaded_file is not None and st.button("Analyze"):
         with st.expander("Show Whitechat Messages", expanded=False):
             for admin, actions in admin_actions.items():
                 if "message" in actions:
+                    # Kompakte Darstellung mit kleinerer Schrift und weniger Abstand
+                    messages_html = "<div style='font-size:12px; line-height:1.2em; margin-bottom:5px;'>"
                     for message in actions["message"]:
-                        st.write(f"{admin}: {message}")
+                        messages_html += f"<p><b>{admin}:</b> {message}</p>"
+                    messages_html += "</div>"
+                    st.markdown(messages_html, unsafe_allow_html=True)
         # Build DataFrame with only action counts, exclude 'message'
         df = pd.DataFrame({
             admin: {k: v for k, v in actions.items() if k != "message"}
             for admin, actions in admin_actions.items()
         }).T
         df.index.name = "Admin"
-    
+
         st.subheader("Admin Activity Summary")
         st.dataframe(df)
     else:
